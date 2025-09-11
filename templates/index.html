@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Note APP </title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        h1 {
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Botón de Eliminar</h1>
+    {% if role=="admin" %}
+        <button>Eliminar</button>
+    {% else %}
+        <button>Solicitar Eliminar</button>
+    {% endif %}
+
+    <ul>
+        {% for note in notes %}
+        <li>
+            {{ note }}
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
