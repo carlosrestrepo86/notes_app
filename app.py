@@ -2,6 +2,30 @@ from flask import Flask, render_template, request, jsonify
 
 app = Flask(__name__)
 
+lista_notas = [
+    {
+        "nombre": "Carlos",
+        "descripción": "Esta es una prueba",
+        "fecha_creacion": "23-10-24"
+    },
+    {
+        "nombre": "Andres",
+        "descripción": "Esta es una prueba nueva",
+        "fecha_creacion": "23-10-25"
+    },
+    {
+        "nombre": "Pedro",
+        "descripción": "Esta no es una prueba",
+        "fecha_creacion": "23-10-21"
+    }
+]
+
+@app.route("/notas", methods=['GET', 'POST'])
+def notas():
+    if request.method == "GET":
+        return lista_notas, 200
+    return "Error"
+
 @app.route("/")
 def home():
     role = "admin"
