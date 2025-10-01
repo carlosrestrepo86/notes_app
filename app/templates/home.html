@@ -17,19 +17,16 @@
     </style>
 </head>
 <body>
-    <h1>Botón de Eliminar</h1>
-    {% if role=="admin" %}
-        <button>Eliminar</button>
-    {% else %}
-        <button>Solicitar Eliminar</button>
-    {% endif %}
-
-    <ul>
-        {% for note in notes %}
+    <h1>Bienvenido a Flask Notes</h1>
+    {% for note in notes %}
         <li>
-            {{ note }}
+            {{ note.title }}, {{ note.content }} -- <a href="{{ url_for('notes.edit_note', id=note.id) }}">Editar</a>
+            <br>
+            
         </li>
-        {% endfor %}
-    </ul>
+    {% else %}
+        <p>Aún no se han creado notas.</p>
+    {% endfor %}
+    <a href="{{ url_for('notes.create_note') }}">Agregar una nueva nota</a>
 </body>
 </html>
