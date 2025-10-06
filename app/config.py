@@ -12,3 +12,4 @@ DB_FILE_PATH = os.path.join(
 class Config:
     SQLALCHEMY_DATABASE_URI = f'sqlite:///{DB_FILE_PATH}'
     SQLALCHEMY_TRACK_MODIFICATIONS = False # Solo logs mios
+    SECRET_KEY = "this-is-not-secret"

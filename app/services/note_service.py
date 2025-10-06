@@ -1,6 +1,6 @@
 from datetime import datetime
 from app import db
-from flask import jsonify, redirect, render_template, request, url_for
+from flask import jsonify, redirect, render_template, request, url_for, flash
 from app.models.note import Note
 
 
@@ -41,7 +41,7 @@ def create_note_service():
         )
         db.session.add(note_db)
         db.session.commit()
-        
+        flash("Nota creada", "success")
         return redirect(url_for("notes.home"))
     return render_template("note_form.html")
 
@@ -58,21 +58,15 @@ def edit_note_service(id):
         note_db.publication_date = pub_date
         
         db.session.commit()
-        
+        flash("Nota editada", "success")
         return redirect(url_for("notes.home"))
     
     return render_template("edit_note.html", note=note_db)
 
 def delete_note_service(id):
-    print("Eliminar......")
     note_db = Note.query.get_or_404(id)
     
     db.session.delete(note_db)
     db.session.commit()
     
-    return redirect(url_for("notes.home"))
-
-def confirm_delete_service(id: int):
-    note_db = Note.query.get_or_404(id)
-    
-    return render_template("confirm_delete.html", note=note_db)
+    return jsonify({"message": "Nota Eliminada"}), 200

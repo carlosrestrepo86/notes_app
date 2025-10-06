@@ -1,11 +1,12 @@
 from flask import Blueprint
-from app.services.note_service import about_service, confirm_delete_service, confirmation_service, contacto_service, create_note_service, delete_note_service, edit_note_service, home_service, info_service
+from app.services.note_service import about_service, confirmation_service, contacto_service, create_note_service, delete_note_service, edit_note_service, home_service, info_service
+from app.services.user_service import login_user_service
 
 notes_bp = Blueprint("notes", __name__)
 
 @notes_bp.route("/")
 def home():
-    return home_service()
+    return login_user_service()
 
 @notes_bp.route("/acerca-de")
 def about():
@@ -31,10 +32,10 @@ def create_note():
 def edit_note(id: int):
     return edit_note_service(id)
 
-@notes_bp.route("/eliminar-nota/<int:id>", methods=['POST'])
+@notes_bp.route("/eliminar-nota/<int:id>", methods=['DELETE'])
 def delete_note(id: int):
     return delete_note_service(id)
 
-@notes_bp.route("/confirmar/<int:id>")
-def confirm_delete(id: int):
-    return confirm_delete_service(id)
+@notes_bp.route("/listar-notas", methods=['GET'])
+def list_notes():
+    return home_service()

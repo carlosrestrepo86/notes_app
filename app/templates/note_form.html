@@ -1,23 +1,48 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crear</title>
-</head>
-<body>
-    <h1>Crear una nueva nota</h1>
-    <form method="POST">
-        <label for="title">Título</label>
-        <input type="text" name="title" id="title">
-        <br>
-        <label for="content">Contenido</label>
-        <input type="text" name="content" id="content">
-        <br>
-        <label for="publication_date">Fecha de publicación</label>
-        <input type="date" name="publication_date" id="publication_date">
+{% extends "base.html" %}
 
-        <input type="submit" value="Crear Nota">
+{% block app_notas %}Crear Nota{% endblock %}
+
+{% block content %}
+    <div class="max-w-md mx-auto p-6 bg-white rounded-lg shadow-md">
+        <h2 class="text-2xl font-bold mb-4 text-gray-800 text-center">Crear Nota</h2>
+    </div>
+
+    <form method="POST">
+        <div class="mb-6">
+            <label for="note-title" class="block text-gray-700 text-sm font-bold mb-2">Título</label>
+            <input
+                type="text"
+                id="title"
+                name="title"
+                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500"
+                placeholder="Enter note title"
+            />
+        </div>
+        <div class="mb-6">
+            <label for="note-content" class="block text-gray-700 text-sm font-bold mb-2">Contenido</label>
+            <textarea
+                id="content"
+                name="content"
+                rows="5"
+                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500 resize-y"
+                placeholder="Write your note here..."
+            ></textarea>
+        </div>
+        <div class="mb-6">
+            <label for="event-date" class="block text-gray-700 text-sm font-bold mb-2">
+                Fecha de publicación
+            </label>
+            <input
+                type="date"
+                id="publication_date"
+                name="publication_date"
+                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500"
+            />
+        </div>
+        <button
+            type="submit"
+            class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+            Crear Nota
+        </button>
     </form>
-</body>
-</html>
+{% endblock content %}
