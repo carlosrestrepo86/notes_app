@@ -3,16 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crear una nueva nota</title>
+    <title>Editar</title>
 </head>
 <body>
-    <h1>Crear una nueva nota</h1>
+    <h1>Editar nota</h1>
     <form method="POST">
         <label for="title">Título</label>
         <input type="text" name="title" id="title" value="{{ note.title }}">
         <br>
         <label for="content">Contenido</label>
         <input type="text" name="content" id="content" value="{{ note.content }}">
+        <br>
+        <label for="publication_date">Fecha de publicación</label>
+        <input type="date" name="publication_date" id="publication_date" value="{{ note.publication_date }}">
 
         <input type="submit" value="Guardar">
     </form>

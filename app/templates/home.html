@@ -19,11 +19,15 @@
 <body>
     <h1>Bienvenido a Flask Notes</h1>
     {% for note in notes %}
-        <li>
-            {{ note.title }}, {{ note.content }} -- <a href="{{ url_for('notes.edit_note', id=note.id) }}">Editar</a>
+        {% if note.publication_date.date() < today.date() %}
+            {{ note.title }}, {{ note.content }} -- {{ note.publication_date }}
+            <a href="{{ url_for('notes.edit_note', id=note.id) }}">Editar</a>
+            <a href="{{ url_for('notes.confirm_delete', id=note.id) }}">Eliminar</a>
+            <!-- <form action="{{ url_for('notes.delete_note', id=note.id) }}" method="post">
+                <button type="submit">Eliminar</button>
+            </form> -->
             <br>
-            
-        </li>
+        {% endif %}
     {% else %}
         <p>Aún no se han creado notas.</p>
     {% endfor %}
