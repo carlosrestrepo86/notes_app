@@ -1,47 +1,48 @@
-{% extends "base.html" %}
+{% extends "base.html" %} {% block app_notas %}Inicio{% endblock %} {% block
+content %}
 
-{% block app_notas %}Inicio{% endblock %}
-
-{% block content %}
-    <!--
-    This example requires updating your template:
-
-    ```
-    <html class="h-full bg-gray-900">
-    <body class="h-full">
-    ```
-  -->
-  <div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
-    <div class="sm:mx-auto sm:w-full sm:max-w-sm">
-      <h2 class="mt-10 text-center text-2xl/9 font-bold tracking-tight text-black">Inicia sesión en tú cuenta</h2>
+<h2 class="text-2xl font-bold mb-4 text-gray-800 text-center">
+  Inicia sesión en tú cuenta
+</h2>
+<div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+  <form
+    action="{{ url_for('auths.login_user') }}"
+    method="POST"
+    class="space-y-6"
+  >
+    {{ form.hidden_tag() }}
+    <!-- Necesario para CSRF -->
+    <div class="mb-6">
+      {{ form.email.label(class="block text-gray-700 text-sm font-bold mb-2") }}
+      {{ form.email( class="shadow appearance-none border rounded w-full py-2
+      px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline
+      focus:border-blue-500" ) }} {% for error in form.email.errors %}
+      <p class="text-red-500 text-sm mt-1">{{ error }}</p>
+      {% endfor %}
     </div>
 
-    <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
-      <form action="{{ url_for('users.login_user') }}" method="POST" class="space-y-6">
-        <div class="mb-6">
-          <label for="email" class="block text-gray-700 text-sm font-bold mb-2">Correo electrónico</label>
-          <div class="mt-2">
-            <input id="email" type="email" name="email" required autocomplete="email" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500" />
-          </div>
-        </div>
-
-        <div>
-          <div class="flex items-center justify-between">
-            <label for="password" class="block text-gray-700 text-sm font-bold mb-2">Contraseña</label>
-          </div>
-          <div class="mt-2">
-            <input id="password" type="password" name="password" required autocomplete="current-password" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500" />
-          </div>
-        </div>
-
-        <div class="flex justify-center">
-          <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Iniciar Sesión</button>
-        </div>
-      </form>
-      <p class="mt-10 text-center text-sm/6 text-gray-700">
-      No tienes una cuenta?
-      <a href="{{ url_for('users.register_user') }}" class="font-semibold text-indigo-700 hover:text-indigo-300">Crear cuenta</a>
-    </p>
+    <div class="mb-6">
+      {{ form.password.label(class="block text-gray-700 text-sm font-bold mb-2")
+      }} {{ form.password( class="shadow appearance-none border rounded w-full
+      py-2 px-3 text-gray-700 leading-tight focus:outline-none
+      focus:shadow-outline focus:border-blue-500" ) }} {% for error in
+      form.password.errors %}
+      <p class="text-red-500 text-sm mt-1">{{ error }}</p>
+      {% endfor %}
     </div>
-  </div>
+
+    <div class="flex justify-center">
+      {{ form.submit(class="bg-blue-500 hover:bg-blue-700 text-white font-bold
+      py-2 px-4 rounded focus:outline-none focus:shadow-outline") }}
+    </div>
+  </form>
+  <p class="mt-10 text-center text-sm/6 text-gray-700">
+    No tienes una cuenta?
+    <a
+      href="{{ url_for('users.register_user') }}"
+      class="font-semibold text-indigo-700 hover:text-indigo-300"
+      >Crear cuenta</a
+    >
+  </p>
+</div>
 {% endblock content %}

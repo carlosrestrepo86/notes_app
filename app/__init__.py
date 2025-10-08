@@ -15,7 +15,9 @@ def create_app():
     # Registrar rutas
     from app.routes.notes import notes_bp
     from app.routes.users import users_bp
+    from app.routes.auths import auth_bp
     app.register_blueprint(notes_bp)
     app.register_blueprint(users_bp)
+    app.register_blueprint(auth_bp)
     
     return app

@@ -1,12 +1,14 @@
-from flask import Blueprint
+from flask import Blueprint, flash, redirect, session, url_for
 from app.services.note_service import about_service, confirmation_service, contacto_service, create_note_service, delete_note_service, edit_note_service, home_service, info_service
-from app.services.user_service import login_user_service
 
 notes_bp = Blueprint("notes", __name__)
 
 @notes_bp.route("/")
 def home():
-    return login_user_service()
+    if 'email' not in session:
+        flash("Para poder ver las notas debe iniciar sesión", "error")
+        return redirect(url_for("auths.login_user"))
+    return home_service()
 
 @notes_bp.route("/acerca-de")
 def about():
@@ -36,6 +38,6 @@ def edit_note(id: int):
 def delete_note(id: int):
     return delete_note_service(id)
 
-@notes_bp.route("/listar-notas", methods=['GET'])
-def list_notes():
-    return home_service()
+# @notes_bp.route("/listar-notas", methods=['GET'])
+# def list_notes():
+#     return home_service()
