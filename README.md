@@ -60,16 +60,72 @@ flask-notes-app/
 ├── main.py                                                  # Punto de entrada de la aplicación
 └── README.md
 
+## 📦 Instalar SQLite
+
+1. Descargar desde:<br>
+SQLite → https://sqlite.org/download.html
+
+2. Realizar instalación.
+
 ## ⚙️ Instalación y configuración
 
-### 1️⃣ Clonar el repositorio
+1. Clonar el repositorio
 
 ```
 git clone https://github.com/carlosrestrepo86/notes_app.git
 ```
 
-### 2️⃣ Cambiar de rama
+2. Cambiar de rama
 
 ```
-git clone https://github.com/carlosrestrepo86/notes_app.git
+git checkout develop
 ```
+
+3. Crear y activar entorno virtual
+
+```
+python -m venv venv
+
+source venv/bin/activate   # En Linux/Mac
+venv\Scripts\activate      # En Windows
+```
+
+4. Instalar dependencias
+
+```
+pip install -r requirements.txt
+```
+
+5. Inicializar la base de datos
+
+```
+flask shell
+>>> from app import db
+>>> db.create_all()
+>>> exit()
+```
+
+6. Ejecutar la aplicación
+
+```
+flask run
+```
+
+
+🧪 Pruebas unitarias
+
+Para ejecutar las pruebas de crear, editar y eliminar nota
+
+```
+python -m unittest .\tests\test_notes.py
+```
+
+🧰 Tecnologías utilizadas
+
+Python 3.13+
+Flask
+Flask-SQLAlchemy
+WTForms
+SQLite
+unittest
+
