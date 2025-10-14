@@ -19,6 +19,7 @@ El proyecto está organizado bajo una arquitectura modular con **Modelos**, **Ru
 
 ## 🧩 Estructura del proyecto
 
+```
 flask-notes-app/
 │
 ├── app/
@@ -59,6 +60,7 @@ flask-notes-app/
 ├── requirements.txt                                         # Dependencias del proyecto
 ├── main.py                                                  # Punto de entrada de la aplicación
 └── README.md
+```
 
 ## 📦 Instalar SQLite
 
@@ -122,10 +124,10 @@ python -m unittest .\tests\test_notes.py
 
 🧰 Tecnologías utilizadas
 
-Python 3.13+
-Flask
-Flask-SQLAlchemy
-WTForms
-SQLite
-unittest
+Python 3.13+ <br>
+Flask <br>
+Flask-SQLAlchemy <br>
+WTForms <br>
+SQLite <br>
+unittest <br>
 
