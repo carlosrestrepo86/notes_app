@@ -1,0 +1,53 @@
+{% extends "base.html" %} {% block app_notas %}Registrar Usuario{% endblock %}
+{% block content %}
+<h2 class="text-2xl font-bold mb-4 text-gray-800 text-center">Crear usuario</h2>
+<div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+  <form action="#" method="POST" class="space-y-6">
+    {{ form.hidden_tag() }}
+    <!-- Necesario para CSRF -->
+    <div class="mb-6">
+      {{ form.name.label(class="block text-gray-700 text-sm font-bold mb-2") }}
+      {{ form.name( class="shadow appearance-none border rounded w-full py-2
+      px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline
+      focus:border-blue-500" ) }} {% for error in form.name.errors %}
+      <p class="text-red-500 text-sm mt-1">{{ error }}</p>
+      {% endfor %}
+    </div>
+
+    <div class="mb-6">
+      {{ form.email.label(class="block text-gray-700 text-sm font-bold mb-2") }}
+      {{ form.email( class="shadow appearance-none border rounded w-full py-2
+      px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline
+      focus:border-blue-500" ) }} {% for error in form.email.errors %}
+      <p class="text-red-500 text-sm mt-1">{{ error }}</p>
+      {% endfor %}
+    </div>
+
+    <div class="mb-6">
+      {{ form.password.label(class="block text-gray-700 text-sm font-bold mb-2")
+      }} {{ form.password( class="shadow appearance-none border rounded w-full
+      py-2 px-3 text-gray-700 leading-tight focus:outline-none
+      focus:shadow-outline focus:border-blue-500" ) }} {% for error in
+      form.password.errors %}
+      <p class="text-red-500 text-sm mt-1">{{ error }}</p>
+      {% endfor %}
+    </div>
+
+    <div class="mb-6">
+      {{ form.confirm_password.label(class="block text-gray-700 text-sm
+      font-bold mb-2") }} {{ form.confirm_password( class="shadow
+      appearance-none border rounded w-full py-2 px-3 text-gray-700
+      leading-tight focus:outline-none focus:shadow-outline
+      focus:border-blue-500" ) }} {% for error in form.confirm_password.errors
+      %}
+      <p class="text-red-500 text-sm mt-1">{{ error }}</p>
+      {% endfor %}
+    </div>
+
+    <div class="flex justify-center">
+      {{ form.submit(class="bg-blue-500 hover:bg-blue-700 text-white font-bold
+      py-2 px-4 rounded focus:outline-none focus:shadow-outline") }}
+    </div>
+  </form>
+</div>
+{% endblock content %}
